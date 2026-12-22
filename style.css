@@ -1,0 +1,45 @@
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+  color: #222;
+}
+
+h1 { margin-bottom: 4px; }
+
+h2 {
+  margin-top: 32px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 4px;
+}
+
+.inputs { margin: 12px 0; }
+.inputs label { margin-right: 16px; }
+.inputs input { width: 80px; padding: 4px; font-size: 1em; }
+
+button { padding: 4px 10px; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+table { border-collapse: collapse; width: 100%; }
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th { background: #f3f3f3; }
+
+.result {
+  font-family: Consolas, monospace;
+  word-break: break-all;
+  color: #0645ad;
+}
+
+.error {
+  color: #c00;
+  margin: 8px 0;
+  min-height: 1.2em;
+}

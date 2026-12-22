@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Combinatorial Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Combinatorial Calculator</h1>
+<p>Combinations and Permutations</p>
+
+<section id="section1">
+<h2>1. Permutations &amp; Combinations</h2>
+
+<div class="inputs">
+  <label><i>n</i> = <input type="number" id="n" value="7"></label>
+  <label><i>r</i> = <input type="number" id="r" value="3"></label>
+  <button onclick="computeAll()">Compute All</button>
+</div>
+<div class="error"></div>
+
+<table>
+  <tr>
+    <th>Formula</th>
+    <th></th>
+    <th>Result</th>
+    <th>Order relevant</th>
+    <th>Repetition</th>
+    <th>Memo</th>
+  </tr>
+  <tr>
+    <td>P(<i>n</i>, <i>r</i>)</td>
+    <td><button onclick="clickPerm()">Permutation</button></td>
+    <td class="result" id="resPerm"></td>
+    <td>yes</td>
+    <td>no</td>
+    <td>Permutations of size <i>r</i> from <i>n</i> distinct objects</td>
+  </tr>
+  <tr>
+    <td>C(<i>n</i>, <i>r</i>)</td>
+    <td><button onclick="clickComb()">Combination</button></td>
+    <td class="result" id="resComb"></td>
+    <td>no</td>
+    <td>no</td>
+    <td>Selections (combinations) of size <i>r</i> from <i>n</i> distinct objects</td>
+  </tr>
+  <tr>
+    <td><i>n</i><sup><i>r</i></sup></td>
+    <td><button onclick="clickArra()">Arrangement with repetition</button></td>
+    <td class="result" id="resArra"></td>
+    <td>yes</td>
+    <td>yes</td>
+    <td>Arrangements with repetition of size <i>r</i> from <i>n</i> distinct objects</td>
+  </tr>
+  <tr>
+    <td>C(<i>r</i>+<i>n</i>&minus;1, <i>r</i>)</td>
+    <td><button onclick="clickSele()">Selection with repetition</button></td>
+    <td class="result" id="resSele"></td>
+    <td>no</td>
+    <td>yes</td>
+    <td>Selections with repetition of size <i>r</i> from <i>n</i> distinct objects</td>
+  </tr>
+</table>
+</section>
+
+<section id="section2">
+<h2>2. Sequences</h2>
+
+<div class="inputs">
+  <label><i>n</i> = <input type="number" id="seqN" value="10"></label>
+  <button onclick="computeAllSeq()">Compute All</button>
+</div>
+<div class="error"></div>
+
+<table>
+  <tr>
+    <th>Sequence</th>
+    <th></th>
+    <th>First <i>n</i> terms</th>
+    <th>Memo</th>
+  </tr>
+  <tr>
+    <td>Catalan<br>C<sub><i>k</i></sub> = C(2<i>k</i>, <i>k</i>) / (<i>k</i>+1)</td>
+    <td><button onclick="clickCatalan()">Catalan</button></td>
+    <td class="result" id="resCatalan"></td>
+    <td>C<sub>0</sub>, C<sub>1</sub>, &hellip;, C<sub><i>n</i>&minus;1</sub></td>
+  </tr>
+  <tr>
+    <td>Triangular<br>T<sub><i>k</i></sub> = <i>k</i>(<i>k</i>+1) / 2</td>
+    <td><button onclick="clickTriangular()">Triangular</button></td>
+    <td class="result" id="resTriangular"></td>
+    <td>T<sub>1</sub>, T<sub>2</sub>, &hellip;, T<sub><i>n</i></sub></td>
+  </tr>
+  <tr>
+    <td>Harmonic<br>H<sub><i>k</i></sub> = 1 + 1/2 + &hellip; + 1/<i>k</i></td>
+    <td><button onclick="clickHarmonic()">Harmonic</button></td>
+    <td class="result" id="resHarmonic"></td>
+    <td>H<sub>1</sub>, H<sub>2</sub>, &hellip;, H<sub><i>n</i></sub> (exact fraction &asymp; decimal)</td>
+  </tr>
+  <tr>
+    <td>Fibonacci<br>F<sub><i>k</i></sub> = F<sub><i>k</i>&minus;1</sub> + F<sub><i>k</i>&minus;2</sub>, F<sub>0</sub> = 0, F<sub>1</sub> = 1</td>
+    <td><button onclick="clickFibonacci()">Fibonacci</button></td>
+    <td class="result" id="resFibonacci"></td>
+    <td>F<sub>0</sub>, F<sub>1</sub>, &hellip;, F<sub><i>n</i>&minus;1</sub></td>
+  </tr>
+  <tr>
+    <td>Lucas<br>L<sub><i>k</i></sub> = L<sub><i>k</i>&minus;1</sub> + L<sub><i>k</i>&minus;2</sub>, L<sub>0</sub> = 2, L<sub>1</sub> = 1</td>
+    <td><button onclick="clickLucas()">Lucas</button></td>
+    <td class="result" id="resLucas"></td>
+    <td>L<sub>0</sub>, L<sub>1</sub>, &hellip;, L<sub><i>n</i>&minus;1</sub></td>
+  </tr>
+</table>
+</section>
+
+<section id="section3">
+<h2>3. Eulerian Numbers</h2>
+
+<div class="inputs">
+  <label><i>m</i> = <input type="number" id="eulerM" value="4"></label>
+  <label><i>k</i> = <input type="number" id="eulerK" value="1"></label>
+  <button onclick="computeAllEuler()">Compute All</button>
+</div>
+<div class="error"></div>
+
+<table>
+  <tr>
+    <th>Formula</th>
+    <th></th>
+    <th>Result</th>
+    <th>Memo</th>
+  </tr>
+  <tr>
+    <td>A(<i>m</i>, <i>k</i>) = &Sigma;<sub><i>j</i>=0..<i>k</i></sub> (&minus;1)<sup><i>j</i></sup> C(<i>m</i>+1, <i>j</i>) (<i>k</i>+1&minus;<i>j</i>)<sup><i>m</i></sup></td>
+    <td><button onclick="clickEuler()">Eulerian number</button></td>
+    <td class="result" id="resEuler"></td>
+    <td>Permutations of 1, 2, &hellip;, <i>m</i> with exactly <i>k</i> ascents</td>
+  </tr>
+  <tr>
+    <td>A(<i>m</i>, 0), A(<i>m</i>, 1), &hellip;, A(<i>m</i>, <i>m</i>&minus;1)</td>
+    <td><button onclick="clickEulerRow()">Whole row</button></td>
+    <td class="result" id="resEulerRow"></td>
+    <td>All Eulerian numbers for this <i>m</i></td>
+  </tr>
+  <tr>
+    <td>&Sigma;<sub><i>k</i></sub> A(<i>m</i>, <i>k</i>) = <i>m</i>!</td>
+    <td><button onclick="clickEulerSum()">Check sum</button></td>
+    <td class="result" id="resEulerSum"></td>
+    <td>Every permutation has exactly one number of ascents, so the row sums to <i>m</i>!</td>
+  </tr>
+</table>
+</section>
+
+<section id="section4">
+<h2>4. Stirling Numbers of the Second Kind</h2>
+
+<div class="inputs">
+  <label><i>m</i> = <input type="number" id="stirM" value="4"></label>
+  <label><i>n</i> = <input type="number" id="stirN" value="2"></label>
+  <button onclick="computeAllStirling()">Compute All</button>
+</div>
+<div class="error"></div>
+
+<table>
+  <tr>
+    <th>Formula</th>
+    <th></th>
+    <th>Result</th>
+    <th>Memo</th>
+  </tr>
+  <tr>
+    <td>S(<i>m</i>, <i>n</i>) = S(<i>m</i>&minus;1, <i>n</i>&minus;1) + <i>n</i>&middot;S(<i>m</i>&minus;1, <i>n</i>)</td>
+    <td><button onclick="clickStirling()">Stirling number</button></td>
+    <td class="result" id="resStirling"></td>
+    <td>Ways to partition <i>m</i> distinct objects into <i>n</i> non-empty unlabeled groups</td>
+  </tr>
+  <tr>
+    <td>S(<i>m</i>, 1), S(<i>m</i>, 2), &hellip;, S(<i>m</i>, <i>m</i>)</td>
+    <td><button onclick="clickStirlingRow()">Whole row</button></td>
+    <td class="result" id="resStirlingRow"></td>
+    <td>All Stirling numbers of the second kind for this <i>m</i></td>
+  </tr>
+</table>
+</section>
+
+<section id="section5">
+<h2>5. Bonus: Distributions of <i>m</i> Objects into <i>n</i> Containers</h2>
+
+<div class="inputs">
+  <label><i>m</i> = <input type="number" id="distM" value="4"></label>
+  <label><i>n</i> = <input type="number" id="distN" value="2"></label>
+  <button onclick="computeAllDist()">Compute All</button>
+</div>
+<div class="error"></div>
+
+<table>
+  <tr>
+    <th>Distinct Objects (<i>m</i>)</th>
+    <th>Distinct Containers (<i>n</i>)</th>
+    <th>Some Empty Containers</th>
+    <th>Number of Distributions</th>
+    <th></th>
+    <th>Result</th>
+    <th>Interpretation</th>
+  </tr>
+  <tr>
+    <td>yes</td><td>yes</td><td>yes</td>
+    <td><i>n</i><sup><i>m</i></sup></td>
+    <td><button onclick="clickDist(1)">Compute</button></td>
+    <td class="result" id="resDist1"></td>
+    <td>Each of the <i>m</i> distinct objects may be distributed into any of the <i>n</i> distinct containers</td>
+  </tr>
+  <tr>
+    <td>yes</td><td>yes</td><td>no</td>
+    <td><i>n</i>! S(<i>m</i>, <i>n</i>)</td>
+    <td><button onclick="clickDist(2)">Compute</button></td>
+    <td class="result" id="resDist2"></td>
+    <td>Each of the <i>m</i> distinct objects may be distributed onto any of the <i>n</i> distinct containers with no container empty</td>
+  </tr>
+  <tr>
+    <td>yes</td><td>no</td><td>yes</td>
+    <td>S(<i>m</i>, 1) + S(<i>m</i>, 2) + &hellip; + S(<i>m</i>, <i>n</i>)</td>
+    <td><button onclick="clickDist(3)">Compute</button></td>
+    <td class="result" id="resDist3"></td>
+    <td><i>m</i> distinct objects onto 1, 2, &hellip;, <i>n</i> identical containers, leaving no container empty</td>
+  </tr>
+  <tr>
+    <td>yes</td><td>no</td><td>no</td>
+    <td>S(<i>m</i>, <i>n</i>)</td>
+    <td><button onclick="clickDist(4)">Compute</button></td>
+    <td class="result" id="resDist4"></td>
+    <td><i>m</i> distinct objects onto <i>n</i> identical containers, leaving no container empty</td>
+  </tr>
+  <tr>
+    <td>no</td><td>yes</td><td>yes</td>
+    <td>C(<i>m</i>+<i>n</i>&minus;1, <i>m</i>)</td>
+    <td><button onclick="clickDist(5)">Compute</button></td>
+    <td class="result" id="resDist5"></td>
+    <td><i>m</i> identical objects into <i>n</i> distinct containers; nonnegative integer solutions of an equation</td>
+  </tr>
+  <tr>
+    <td>no</td><td>yes</td><td>no</td>
+    <td>C(<i>m</i>&minus;1, <i>m</i>&minus;<i>n</i>) = C(<i>m</i>&minus;1, <i>n</i>&minus;1)</td>
+    <td><button onclick="clickDist(6)">Compute</button></td>
+    <td class="result" id="resDist6"></td>
+    <td>Deliver one object to each of the <i>n</i> distinct containers first, then distribute <i>m</i>&minus;<i>n</i> objects to the <i>n</i> containers</td>
+  </tr>
+  <tr>
+    <td>no</td><td>no</td><td>yes</td>
+    <td>p(<i>m</i>) for <i>n</i> &ge; <i>m</i>;<br>p(<i>m</i>, 1) + p(<i>m</i>, 2) + &hellip; + p(<i>m</i>, <i>n</i>) for <i>n</i> &lt; <i>m</i></td>
+    <td><button onclick="clickDist(7)">Compute</button></td>
+    <td class="result" id="resDist7"></td>
+    <td>Partition integer <i>m</i> into at most <i>n</i> summands (with some 0 summands, corresponding to empty containers)</td>
+  </tr>
+  <tr>
+    <td>no</td><td>no</td><td>no</td>
+    <td>p(<i>m</i>, <i>n</i>)</td>
+    <td><button onclick="clickDist(8)">Compute</button></td>
+    <td class="result" id="resDist8"></td>
+    <td>Partition integer <i>m</i> into exactly <i>n</i> summands (with no container empty)</td>
+  </tr>
+</table>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
