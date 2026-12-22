@@ -262,6 +262,92 @@
 </table>
 </section>
 
+<section id="section6">
+<h2>6. Generalized Inclusion&ndash;Exclusion (Section 8.2)</h2>
+
+<div class="inputs">
+  <label>Input mode
+    <select id="pieMode">
+      <option value="preset">Preset problem (S computed automatically)</option>
+      <option value="symmetric">Symmetric conditions: enter N&#8320;, &hellip;, N&#8348;</option>
+      <option value="direct">Enter S&#8320;, &hellip;, S&#8348; directly</option>
+    </select>
+  </label>
+</div>
+
+<div class="inputs" id="pieGroupPreset">
+  <label>Problem
+    <select id="pieProblem">
+      <option value="roads">Roads between n villages (Example 8.11)</option>
+      <option value="fixed">Permutations of 1, &hellip;, n with fixed points</option>
+      <option value="functions">Functions from an a-element set to an n-element set</option>
+    </select>
+  </label>
+  <label><i>n</i> = <input type="number" id="pieN" value="5"></label>
+  <label id="pieAGroup"><i>a</i> = <input type="number" id="pieA" value="7"></label>
+</div>
+
+<div class="inputs" id="pieGroupSymmetric" hidden>
+  <label>N<sub>0</sub>, N<sub>1</sub>, &hellip;, N<sub><i>t</i></sub> = <input type="text" id="pieNk" class="wide" value="1024, 64, 8, 2, 1, 1"></label>
+</div>
+
+<div class="inputs" id="pieGroupDirect" hidden>
+  <label>S<sub>0</sub>, S<sub>1</sub>, &hellip;, S<sub><i>t</i></sub> = <input type="text" id="pieS" class="wide" value="1024, 320, 80, 20, 5, 1"></label>
+</div>
+
+<div class="inputs">
+  <label><i>m</i> = <input type="number" id="pieM" value="2"></label>
+  <button onclick="computeAllPie()">Compute All</button>
+</div>
+<p class="memo" id="pieDescription"></p>
+<div class="error"></div>
+
+<table>
+  <tr>
+    <th>Formula</th>
+    <th></th>
+    <th>Result</th>
+    <th>Memo</th>
+  </tr>
+  <tr>
+    <td>S<sub><i>k</i></sub> = C(<i>t</i>, <i>k</i>) &middot; N<sub><i>k</i></sub></td>
+    <td><button onclick="clickPieS()">Compute S</button></td>
+    <td class="result" id="resPieS"></td>
+    <td>N<sub><i>k</i></sub> = number of elements satisfying any <i>k</i> particular conditions (the same for every choice, by symmetry)</td>
+  </tr>
+  <tr>
+    <td>E<sub><i>m</i></sub> = &Sigma;<sub><i>k</i>=0..<i>t</i>&minus;<i>m</i></sub> (&minus;1)<sup><i>k</i></sup> C(<i>m</i>+<i>k</i>, <i>k</i>) S<sub><i>m</i>+<i>k</i></sub></td>
+    <td><button onclick="clickExactly()">Exactly m</button></td>
+    <td class="result" id="resExactly"></td>
+    <td>Theorem 8.2: elements satisfying exactly <i>m</i> of the <i>t</i> conditions</td>
+  </tr>
+  <tr>
+    <td>L<sub><i>m</i></sub> = &Sigma;<sub><i>k</i>=0..<i>t</i>&minus;<i>m</i></sub> (&minus;1)<sup><i>k</i></sup> C(<i>m</i>+<i>k</i>&minus;1, <i>m</i>&minus;1) S<sub><i>m</i>+<i>k</i></sub></td>
+    <td><button onclick="clickAtLeast()">At least m</button></td>
+    <td class="result" id="resAtLeast"></td>
+    <td>Corollary 8.2: elements satisfying at least <i>m</i> of the <i>t</i> conditions (L<sub>0</sub> = S<sub>0</sub>)</td>
+  </tr>
+  <tr>
+    <td>E<sub>0</sub>, E<sub>1</sub>, &hellip;, E<sub><i>t</i></sub></td>
+    <td><button onclick="clickAllExactly()">All E</button></td>
+    <td class="result" id="resAllExactly"></td>
+    <td>Exactly <i>k</i> conditions, for every <i>k</i></td>
+  </tr>
+  <tr>
+    <td>L<sub>0</sub>, L<sub>1</sub>, &hellip;, L<sub><i>t</i></sub></td>
+    <td><button onclick="clickAllAtLeast()">All L</button></td>
+    <td class="result" id="resAllAtLeast"></td>
+    <td>At least <i>k</i> conditions, for every <i>k</i></td>
+  </tr>
+  <tr>
+    <td>E<sub>0</sub> + &hellip; + E<sub><i>t</i></sub> = S<sub>0</sub><br>L<sub><i>m</i></sub> = E<sub><i>m</i></sub> + L<sub><i>m</i>+1</sub></td>
+    <td><button onclick="clickPieCheck()">Check</button></td>
+    <td class="result" id="resPieCheck"></td>
+    <td>Every element satisfies exactly one number of conditions; at least <i>m</i> = exactly <i>m</i> or at least <i>m</i>+1</td>
+  </tr>
+</table>
+</section>
+
 <script src="script.js"></script>
 
 </body>

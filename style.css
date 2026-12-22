@@ -17,6 +17,10 @@ h2 {
 .inputs { margin: 12px 0; }
 .inputs label { margin-right: 16px; }
 .inputs input { width: 80px; padding: 4px; font-size: 1em; }
+.inputs input.wide { width: 320px; }
+.inputs select { padding: 4px; font-size: 1em; }
+
+.memo { color: #555; margin: 4px 0; }
 
 button { padding: 4px 10px; cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.5; }
@@ -35,6 +39,7 @@ th { background: #f3f3f3; }
 .result {
   font-family: Consolas, monospace;
   word-break: break-all;
+  white-space: pre-line;          /* 讓結果裡的 \n 換行 */
   color: #0645ad;
 }
 
