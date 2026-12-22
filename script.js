@@ -316,13 +316,15 @@ function clickStirling() {
   show("resStirling", stirling(m, n));
 }
 
-function clickStirlingRow() {
-  show("resStirlingRow", stirlingRow(valid.section4.m).slice(1).join(", "));
+// S(m,1) ~ S(m,n)：整列是 [S(m,0), ..., S(m,m)]，取 index 1 到 n
+function clickStirlingList() {
+  const { m, n } = valid.section4;
+  show("resStirlingList", stirlingRow(m).slice(1, Number(n) + 1).join(", "));
 }
 
 function computeAllStirling() {
   clickStirling();
-  clickStirlingRow();
+  clickStirlingList();
 }
 
 // ======section 5======
